@@ -101,3 +101,16 @@ Find further information [here.](https://www.raspberrypi.org/documentation/confi
 
 ## install java 
 > sudo apt-get update && sudo apt-get install oracle-java8-jdk
+
+## Dateifreigabe einrichten (zum Übertragen der sonofcalendar-x.x.jar)
+1. Samba installieren
+> sudo apt-get install samba samba-common
+2. Verzeichnis für Freigabe anlegen
+> mkdir /home/pi/sonofcalendar
+3. Freigabe in Konfiguration eintragen
+> sudo /etc/samba/smb.conf
+
+> [SonOfCalendar]<br>
+> comment = share for sonofcalendar.jar<br>
+> path = /home/pi/sonofcalendar<br>
+> read only = No<br>
