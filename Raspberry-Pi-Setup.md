@@ -84,9 +84,10 @@ Find further information [here.](https://www.raspberrypi.org/documentation/confi
 ## Install SSH
 1. Start raspberry config
 > sudo raspi-config
-2. Choose ''
-3. Choose ''
-4. Reboot for changes to take place
+2. Choose '5 Interfacing options'
+3. Choose 'P2 SSH'
+4. Select 'Yes'
+5. Reboot for changes to take place
 
 ## Install chromium
 1. Install chromium
