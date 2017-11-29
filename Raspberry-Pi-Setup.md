@@ -81,6 +81,13 @@ Find further information [here.](https://www.raspberrypi.org/documentation/confi
 3. Choose 'B4 Desktop Autologin'
 4. Reboot for changes to take place
 
+## Install SSH
+1. Start raspberry config
+> sudo raspi-config
+2. Choose ''
+3. Choose ''
+4. Reboot for changes to take place
+
 ## Install chromium
 1. Install chromium
 > sudo apt-get -y install chromium-browser
