@@ -91,3 +91,6 @@ Find further information [here.](https://www.raspberrypi.org/documentation/confi
 2. Add the following line to the end of the file
 > /usr/bin/chromium-browser --noerrdialogs --disable-session-crashed-bubble --disable-infobars --kiosk http://www.website.com
 3. Reboot for changes to take place
+
+## install java 
+> sudo apt-get update && sudo apt-get install oracle-java8-jdk
