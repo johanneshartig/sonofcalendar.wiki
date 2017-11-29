@@ -89,6 +89,12 @@ Find further information [here.](https://www.raspberrypi.org/documentation/confi
 4. Select 'Yes'
 5. Reboot for changes to take place
 
+## Deactivate Screensaver/Standby-Mode
+1. Add the following lines to /home/pi/sonofcalendar.sh
+> xset s off
+> xset -dpms
+> xset s noblank
+
 ## Install chromium
 1. Install chromium
 > sudo apt-get -y install chromium-browser
@@ -97,26 +103,32 @@ Find further information [here.](https://www.raspberrypi.org/documentation/confi
 1. Change sonofcalendar.sh startup script
 > sudo nano /home/pi/sonofcalendar.sh
 2. Add the following line to the end of the file
-> /usr/bin/chromium-browser --noerrdialogs --disable-session-crashed-bubble --disable-infobars --kiosk http://www.website.com
+> /usr/bin/chromium-browser --noerrdialogs --incognito --disable-session-crashed-bubble --disable-infobars --kiosk http://localhost:8080/index.html
 3. Reboot for changes to take place
 
 ## install java 
 > sudo apt-get update && sudo apt-get install oracle-java8-jdk
 
-## Dateifreigabe einrichten (zum Übertragen der sonofcalendar-x.x.jar)
-1. Samba installieren
+## Create shared directory (to save sonofcalendar-x.x.jar to raspberry pi)
+1. Install Samba
 > sudo apt-get install samba samba-common
-2. Verzeichnis für Freigabe anlegen
+2. Create shared directory
 > mkdir /home/pi/sonofcalendar
-3. Freigabe in Konfiguration eintragen
-> sudo /etc/samba/smb.conf
-
+3. Add share to config file: `sudo /etc/samba/smb.conf`
 > [SonOfCalendar]<br>
 > comment = share for sonofcalendar.jar<br>
 > path = /home/pi/sonofcalendar<br>
 > read only = No<br>
 4. Add SMB user pi (password= raspberry):
 > sudo smbpasswd -a pi
-5. Dienste neu starten
+5. Restart services
 > sudo service smbd restart<br>
 > sudo service nmbd restart
+
+## Copy sonofcalendar-x.x.jar to folder and set up autostart
+1. Copy sonofcalendar-x.x.jar to folder /home/pi/sonofcalendar/
+2. Add the following line to the beginning of /home/pi/sonofcalendar.sh
+> java -jar /home/pi/sonofcalendar/sonofcalendar-x.x.jar
+3. Reboot for changes to take place
+
+**Rpi should start the sonofcalendar-server at startup and open chromium with sonofcalendar page. Done.**
