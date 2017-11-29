@@ -125,6 +125,12 @@ Find further information [here.](https://www.raspberrypi.org/documentation/confi
 > sudo service smbd restart<br>
 > sudo service nmbd restart
 
+## Hide mousepointer if idle
+1. sudo apt-get install unclutter
+2. Add the following line to /home/pi/sonofcalendar.sh
+> unclutter -idle 0.1 -root
+3. Reboot for changes to take place
+
 ## Copy sonofcalendar-x.x.jar to folder and set up autostart
 1. Copy sonofcalendar-x.x.jar to folder /home/pi/sonofcalendar/
 2. Add the following line to the beginning of /home/pi/sonofcalendar.sh
