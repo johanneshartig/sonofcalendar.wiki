@@ -114,3 +114,8 @@ Find further information [here.](https://www.raspberrypi.org/documentation/confi
 > comment = share for sonofcalendar.jar<br>
 > path = /home/pi/sonofcalendar<br>
 > read only = No<br>
+4. Add SMB user pi (password= raspberry):
+> sudo smbpasswd -a pi
+5. Dienste neu starten
+> sudo service smbd restart<br>
+> sudo service nmbd restart
