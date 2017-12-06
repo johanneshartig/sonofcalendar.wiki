@@ -131,10 +131,10 @@ Find further information [here.](https://www.raspberrypi.org/documentation/confi
 > java -jar /home/pi/sonofcalendar/sonofcalendar-x.x.jar
 3. Reboot for changes to take place
 
-## Hide mousepointer if idle
-1. sudo apt-get install unclutter
-2. Add the following line as **last line** of /home/pi/sonofcalendar.sh
-> unclutter -idle 0.1 -root
+## Hide mousepointer
+1. Edit lightdm config `sudo nano /etc/lightdm/lightdm.conf`
+2. Change the  line starting with #xserver-command to the following:
+> xserver-command = X -nocursor
 3. Reboot for changes to take place
 
 **Rpi should start the sonofcalendar-server at startup and open chromium with sonofcalendar page. Done.**
